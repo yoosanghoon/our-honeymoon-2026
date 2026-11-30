@@ -234,8 +234,9 @@
       Math.abs(cardOffset(card) - offset) < Math.abs(cardOffset(cards[closest]) - offset) ? index : closest, 0);
   };
   function updateControls() {
-    previous.setAttribute('aria-disabled', String(track.scrollLeft < 2));
-    next.setAttribute('aria-disabled', String(track.scrollLeft >= track.scrollWidth - track.clientWidth - 2));
+    const index = activeIndex();
+    previous.setAttribute('aria-disabled', String(index === 0));
+    next.setAttribute('aria-disabled', String(index === cards.length - 1));
   }
   function goToCard(direction) {
     const target = cards[activeIndex() + direction];
